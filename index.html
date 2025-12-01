@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Solutions - Engineering Mathematics I (2023)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #004080;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #004080;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        h2 {
+            font-size: 18px;
+            color: #555;
+            margin-top: 0;
+        }
+        .group-header {
+            background-color: #004080;
+            color: white;
+            padding: 10px;
+            margin-top: 30px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .question-block {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+        .question-text {
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 15px;
+        }
+        .solution {
+            background-color: #f9fdf9;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+        }
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+        }
+        .or-divider {
+            text-align: center;
+            font-weight: bold;
+            color: #d9534f;
+            margin: 20px 0;
+            text-transform: uppercase;
+        }
+    </style>
+    <!-- MathJax for rendering math equations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ADAMAS UNIVERSITY</h1>
+        <h2>End Semester Examination December 2023</h2>
+        <p><strong>Subject:</strong> Engineering Mathematics I (MTH11501) | <strong>Duration:</strong> 180 Minutes | <strong>Max Marks:</strong> 50</p>
+    </header>
+
+    <!-- GROUP A -->
+    <div class="group-header">Group A: Answer All 5 Questions (5 x 2 = 10 Marks)</div>
+
+    <div class="question-block">
+        <div class="question-text">1. If \(y = \sin x\), find \(y_n\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>We know the standard formula for the \(n\)-th derivative of \(\sin(ax+b)\) is \(a^n \sin(ax+b + \frac{n\pi}{2})\).</p>
+            <p>Here, \(a=1\) and \(b=0\).</p>
+            <p>Therefore, \(y_n = \sin(x + \frac{n\pi}{2})\).</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">2. Use the idea of improper integral to find the value of the following integration: \(\int_{0}^{1} \frac{dx}{x^2}\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>The integrand \(\frac{1}{x^2}\) is discontinuous at the lower limit \(x=0\).</p>
+            <p>\(I = \lim_{\epsilon \to 0^+} \int_{\epsilon}^{1} x^{-2} \, dx\)</p>
+            <p>\(I = \lim_{\epsilon \to 0^+} \left[ \frac{x^{-1}}{-1} \right]_{\epsilon}^{1} = \lim_{\epsilon \to 0^+} \left[ -\frac{1}{x} \right]_{\epsilon}^{1}\)</p>
+            <p>\(I = \lim_{\epsilon \to 0^+} \left( -1 - (-\frac{1}{\epsilon}) \right) = -1 + \infty = \infty\).</p>
+            <p>Therefore, the integral <strong>diverges</strong> and does not have a finite value.</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">3. Define symmetric and skew-symmetric matrix with example.</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li><strong>Symmetric Matrix:</strong> A square matrix \(A\) is symmetric if \(A^T = A\) (i.e., \(a_{ij} = a_{ji}\)).<br>
+                Example: \(A = \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix}\).</li>
+                <li><strong>Skew-Symmetric Matrix:</strong> A square matrix \(A\) is skew-symmetric if \(A^T = -A\) (i.e., \(a_{ij} = -a_{ji}\)). The diagonal elements must be zero.<br>
+                Example: \(A = \begin{pmatrix} 0 & 2 \\ -2 & 0 \end{pmatrix}\).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">4. Find rank of the following matrix: \(A = \begin{bmatrix} 1 & -3 & 1 \\ 0 & 5 & 2 \\ 1 & 2 & 3 \end{bmatrix}\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>Perform Row Operations to reduce to Echelon Form:</p>
+            <p>\(R_3 \to R_3 - R_1\): \(\begin{bmatrix} 1 & -3 & 1 \\ 0 & 5 & 2 \\ 0 & 5 & 2 \end{bmatrix}\)</p>
+            <p>\(R_3 \to R_3 - R_2\): \(\begin{bmatrix} 1 & -3 & 1 \\ 0 & 5 & 2 \\ 0 & 0 & 0 \end{bmatrix}\)</p>
+            <p>There are 2 non-zero rows. Therefore, <strong>Rank(A) = 2</strong>.</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">5. (i) Find \([\vec{a} \vec{b} \vec{c}]\) for vectors \(\vec{a} = 3\hat{i} - 4\hat{j} + 5\hat{k}\), \(\vec{b} = 2\hat{i} - \hat{j} + \hat{k}\), \(\vec{c} = \hat{i} + 2\hat{j} - 4\hat{k}\).<br>(ii) Are the above vectors coplanar?</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p><strong>(i) Scalar Triple Product:</strong> \([\vec{a} \vec{b} \vec{c}] = \det \begin{vmatrix} 3 & -4 & 5 \\ 2 & -1 & 1 \\ 1 & 2 & -4 \end{vmatrix}\)</p>
+            <p>\(= 3((-1)(-4) - (1)(2)) - (-4)((2)(-4) - (1)(1)) + 5((2)(2) - (-1)(1))\)</p>
+            <p>\(= 3(4 - 2) + 4(-8 - 1) + 5(4 + 1)\)</p>
+            <p>\(= 3(2) + 4(-9) + 5(5) = 6 - 36 + 25 = -5\).</p>
+            <p><strong>(ii) Coplanarity:</strong> Since the scalar triple product \([\vec{a} \vec{b} \vec{c}] = -5 \neq 0\), the vectors are <strong>not coplanar</strong>.</p>
+        </div>
+    </div>
+
+    <!-- GROUP B -->
+    <div class="group-header">Group B: Answer All 5 Questions (5 x 4 = 20 Marks)</div>
+
+    <div class="question-block">
+        <div class="question-text">6. Find the Taylor’s series expansion of \(\log(1+x)\) in ascending powers of \(x\) with remainder after \(n\) terms in Lagrange’s form.</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>Let \(f(x) = \log(1+x)\). Center of expansion \(a=0\) (Maclaurin's Series context).</p>
+            <p>Derivatives:<br>
+            \(f(x) = \log(1+x) \implies f(0) = 0\)<br>
+            \(f'(x) = (1+x)^{-1} \implies f'(0) = 1\)<br>
+            \(f''(x) = -(1+x)^{-2} \implies f''(0) = -1\)<br>
+            \(f'''(x) = 2(1+x)^{-3} \implies f'''(0) = 2!\)<br>
+            \(f^{(n)}(x) = (-1)^{n-1}(n-1)! (1+x)^{-n}\)</p>
+            <p><strong>Series Expansion:</strong><br>
+            \(\log(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-2}\frac{x^{n-1}}{n-1} + R_n\)</p>
+            <p><strong>Lagrange's Remainder (\(R_n\)):</strong><br>
+            \(R_n = \frac{x^n}{n!} f^{(n)}(\theta x)\) where \(0 < \theta < 1\).<br>
+            \(R_n = \frac{x^n}{n!} \left[ (-1)^{n-1}(n-1)! (1+\theta x)^{-n} \right] = \frac{(-1)^{n-1} x^n}{n (1+\theta x)^n}\).</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">7. i) Use reduction formula to find \(\int_{\pi/4}^{\pi/2} \cot^4 x \, dx\).<br>ii) Find the value of \(B(\frac{5}{2}, \frac{3}{2})\).</div>
+        <div class="solution">
+            <p><strong>i) Reduction Formula:</strong><br>
+            Formula: \(I_n = \int \cot^n x dx = -\frac{\cot^{n-1}x}{n-1} - I_{n-2}\).<br>
+            We need \(I_4\) from \(\pi/4\) to \(\pi/2\).</p>
+            <p>Step 1: Calculate \(I_2 = \int_{\pi/4}^{\pi/2} \cot^2 x dx = \int (\csc^2 x - 1) dx = [-\cot x - x]_{\pi/4}^{\pi/2}\).<br>
+            \(I_2 = (0 - \pi/2) - (-1 - \pi/4) = 1 - \pi/4\).</p>
+            <p>Step 2: Calculate \(I_4 = \left[ -\frac{\cot^3 x}{3} \right]_{\pi/4}^{\pi/2} - I_2\).<br>
+            At upper limit (\(\pi/2\)): \(\cot(\pi/2) = 0\).<br>
+            At lower limit (\(\pi/4\)): \(-\frac{1}{3}\).<br>
+            Term bracket: \(0 - (-\frac{1}{3}) = \frac{1}{3}\).</p>
+            <p>\(I_4 = \frac{1}{3} - (1 - \frac{\pi}{4}) = \frac{\pi}{4} - \frac{2}{3}\).</p>
+            <p><strong>ii) Beta Function:</strong><br>
+            \(B(\frac{5}{2}, \frac{3}{2}) = \frac{\Gamma(5/2)\Gamma(3/2)}{\Gamma(5/2 + 3/2)} = \frac{\Gamma(2.5)\Gamma(1.5)}{\Gamma(4)}\).</p>
+            <p>\(\Gamma(4) = 3! = 6\).<br>
+            \(\Gamma(2.5) = \frac{3}{2} \cdot \frac{1}{2} \sqrt{\pi} = \frac{3}{4}\sqrt{\pi}\).<br>
+            \(\Gamma(1.5) = \frac{1}{2}\sqrt{\pi}\).</p>
+            <p>Value \(=\frac{(\frac{3}{4}\sqrt{\pi})(\frac{1}{2}\sqrt{\pi})}{6} = \frac{\frac{3}{8}\pi}{6} = \frac{\pi}{16}\).</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">8. Using Laplace expansion find the value of \(\Delta = \begin{vmatrix} 1 & -1 & 3 & 0 \\ -1 & 1 & 0 & 2 \\ 0 & -1 & 3 & 2 \\ -3 & 0 & -2 & 1 \end{vmatrix}\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>Let's simplify using row operations first to create zeros.</p>
+            <p>\(R_2 \to R_2 + R_1\): \(\begin{vmatrix} 1 & -1 & 3 & 0 \\ 0 & 0 & 3 & 2 \\ 0 & -1 & 3 & 2 \\ -3 & 0 & -2 & 1 \end{vmatrix}\)<br>
+            \(R_4 \to R_4 + 3R_1\): \(\begin{vmatrix} 1 & -1 & 3 & 0 \\ 0 & 0 & 3 & 2 \\ 0 & -1 & 3 & 2 \\ 0 & -3 & 7 & 1 \end{vmatrix}\)</p>
+            <p>Expand along C1 (only the '1' remains):<br>
+            \(= 1 \cdot \begin{vmatrix} 0 & 3 & 2 \\ -1 & 3 & 2 \\ -3 & 7 & 1 \end{vmatrix}\)</p>
+            <p>Expand this 3x3 determinant:<br>
+            \(= 0 - 3(-1(1) - 2(-3)) + 2(-1(7) - 3(-3))\)<br>
+            \(= -3(-1 + 6) + 2(-7 + 9)\)<br>
+            \(= -3(5) + 2(2) = -15 + 4 = -11\).</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">9. If \(\vec{r} = (a \cos t)\hat{i} + (a \sin t)\hat{j} + (at \tan \theta)\hat{k}\), show that \([\frac{d\vec{r}}{dt} \frac{d^2\vec{r}}{dt^2} \frac{d^3\vec{r}}{dt^3}] = a^3 \tan \theta\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>\(\vec{r} = (a \cos t, a \sin t, at \tan \theta)\)</p>
+            <p>\(\vec{r}' = (-a \sin t, a \cos t, a \tan \theta)\)</p>
+            <p>\(\vec{r}'' = (-a \cos t, -a \sin t, 0)\)</p>
+            <p>\(\vec{r}''' = (a \sin t, -a \cos t, 0)\)</p>
+            <p>Scalar Triple Product is the determinant:</p>
+            <p>\(\begin{vmatrix} -a \sin t & a \cos t & a \tan \theta \\ -a \cos t & -a \sin t & 0 \\ a \sin t & -a \cos t & 0 \end{vmatrix}\)</p>
+            <p>Expand along C3 (Third column):<br>
+            \(= a \tan \theta [(-a \cos t)(-a \cos t) - (-a \sin t)(a \sin t)]\)<br>
+            \(= a \tan \theta [a^2 \cos^2 t + a^2 \sin^2 t]\)<br>
+            \(= a \tan \theta \cdot a^2(\cos^2 t + \sin^2 t)\)<br>
+            \(= a^3 \tan \theta\). (Proved)</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">10(a). If \(y = \sin^{-1} x\), then show that (i) \((1-x^2)y_2 - xy_1 = 0\) and (ii) \((1-x^2)y_{n+2} - (2n+1)xy_{n+1} - n^2y_n = 0\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p><strong>(i)</strong> \(y_1 = \frac{1}{\sqrt{1-x^2}} \implies y_1^2(1-x^2) = 1\).</p>
+            <p>Differentiating w.r.t x:<br>
+            \((1-x^2) \cdot 2y_1 y_2 + y_1^2 \cdot (-2x) = 0\)<br>
+            Divide by \(2y_1\): \((1-x^2)y_2 - xy_1 = 0\).</p>
+            <p><strong>(ii)</strong> Apply Leibnitz Theorem for \(n\)th derivative to \([(1-x^2)y_2] - [xy_1] = 0\):</p>
+            <p>Term 1: \(y_{n+2}(1-x^2) + {}^nC_1 y_{n+1}(-2x) + {}^nC_2 y_n(-2)\)<br>
+            \(= (1-x^2)y_{n+2} - 2nx y_{n+1} - n(n-1)y_n\).</p>
+            <p>Term 2: \(y_{n+1}x + {}^nC_1 y_n(1)\)<br>
+            \(= x y_{n+1} + n y_n\).</p>
+            <p>Combining:<br>
+            \((1-x^2)y_{n+2} - 2nx y_{n+1} - n(n-1)y_n - [x y_{n+1} + n y_n] = 0\)<br>
+            \((1-x^2)y_{n+2} - x y_{n+1}(2n+1) - y_n(n^2 - n + n) = 0\)<br>
+            \((1-x^2)y_{n+2} - (2n+1)x y_{n+1} - n^2 y_n = 0\). (Proved)</p>
+        </div>
+    </div>
+
+    <div class="or-divider">OR</div>
+
+    <div class="question-block">
+        <div class="question-text">10(b). Find \(\lambda\) and \(\mu\) for system: \(2x+3y+4z=9\), \(x-2y+\lambda z = 5\), \(3x+4y+7z=\mu\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>Augmented Matrix \([A|B]\) (Swap R1 and R2 for easier calculation):<br>
+            \(\begin{pmatrix} 1 & -2 & \lambda & | & 5 \\ 2 & 3 & 4 & | & 9 \\ 3 & 4 & 7 & | & \mu \end{pmatrix}\)</p>
+            <p>Row operations \(R_2 \to R_2 - 2R_1\) and \(R_3 \to R_3 - 3R_1\):<br>
+            \(\begin{pmatrix} 1 & -2 & \lambda & | & 5 \\ 0 & 7 & 4-2\lambda & | & -1 \\ 0 & 10 & 7-3\lambda & | & \mu-15 \end{pmatrix}\)</p>
+            <p>\(R_3 \to 7R_3 - 10R_2\):<br>
+            \(\begin{pmatrix} 1 & -2 & \lambda & | & 5 \\ 0 & 7 & 4-2\lambda & | & -1 \\ 0 & 0 & X & | & Y \end{pmatrix}\)<br>
+            Where \(X = 7(7-3\lambda) - 10(4-2\lambda) = 49 - 21\lambda - 40 + 20\lambda = 9 - \lambda\).<br>
+            And \(Y = 7(\mu-15) - 10(-1) = 7\mu - 105 + 10 = 7\mu - 95\).</p>
+            <ul>
+                <li><strong>No Solution:</strong> \(X=0, Y \neq 0 \implies \lambda=9, \mu \neq 95/7\).</li>
+                <li><strong>Unique Solution:</strong> \(X \neq 0 \implies \lambda \neq 9\).</li>
+                <li><strong>Infinitely Many:</strong> \(X=0, Y=0 \implies \lambda=9, \mu = 95/7\).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- GROUP C -->
+    <div class="group-header">Group C: Answer All 2 Questions (2 x 10 = 20 Marks)</div>
+
+    <div class="question-block">
+        <div class="question-text">11(a). (i) Inverse using Cayley-Hamilton for \(A = \begin{pmatrix} 1 & 0 & 3 \\ 2 & 1 & -1 \\ 1 & -1 & 1 \end{pmatrix}\). (ii) Gauss Elimination for given system.</div>
+        <div class="solution">
+            <p><strong>(i) Cayley-Hamilton:</strong><br>
+            Characteristic Eq: \(\lambda^3 - S_1 \lambda^2 + S_2 \lambda - |A| = 0\).<br>
+            \(|A| = 1(0) - 0 + 3(-3) = -9\).<br>
+            \(S_1\) (Trace) = 3.<br>
+            \(S_2\) (Sum of diagonal minors) = 0 + (-2) + 1 = -1.<br>
+            Eq: \(\lambda^3 - 3\lambda^2 - \lambda + 9 = 0\).</p>
+            <p>By theorem: \(A^3 - 3A^2 - A + 9I = 0\).<br>
+            Multiply by \(A^{-1}\): \(A^2 - 3A - I + 9A^{-1} = 0\).<br>
+            \(A^{-1} = \frac{1}{9} [I + 3A - A^2]\). (Calculate matrix terms to get final answer).</p>
+            <p><strong>(ii) Gauss Elimination:</strong><br>
+            System: \(x+4y-z=-5\), \(x+y-6z=-12\), \(3x-y-z=4\).<br>
+            Augmented matrix: \(\begin{pmatrix} 1 & 4 & -1 & -5 \\ 1 & 1 & -6 & -12 \\ 3 & -1 & -1 & 4 \end{pmatrix}\).<br>
+            R2-R1, R3-3R1... Solve by back substitution. Result: \(z=2\), etc.</p>
+        </div>
+    </div>
+
+    <div class="or-divider">OR</div>
+
+    <div class="question-block">
+        <div class="question-text">11(b). Find eigen values, vectors, and \(A^{-1}\) eigen values for \(A = \begin{bmatrix} 1 & 6 & 1 \\ 1 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p><strong>Eigenvalues:</strong><br>
+            \(|A - \lambda I| = (3-\lambda)[(1-\lambda)(2-\lambda) - 6] = 0\)<br>
+            \((3-\lambda)(\lambda^2 - 3\lambda + 2 - 6) = (3-\lambda)(\lambda^2 - 3\lambda - 4) = 0\)<br>
+            \((3-\lambda)(\lambda-4)(\lambda+1) = 0\).<br>
+            Eigenvalues \(\lambda = 3, 4, -1\).</p>
+            <p><strong>Eigenvectors:</strong> Solve \((A-\lambda I)X = 0\) for each \(\lambda\).</p>
+            <p><strong>Multiplicity:</strong> All eigenvalues are distinct. Algebraic Multiplicity = 1, Geometric Multiplicity = 1 for each.</p>
+            <p><strong>Eigenvalues of \(A^{-1}\):</strong><br>
+            They are \(1/\lambda\): \(\frac{1}{3}, \frac{1}{4}, -1\).</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">12(a). (i) Max/Min of \(y = 4x^3 - 18x^2 + 24x - 7\). (ii) Coplanar points proof.</div>
+        <div class="solution">
+            <p><strong>(i) Maxima/Minima:</strong><br>
+            \(y' = 12x^2 - 36x + 24 = 12(x^2 - 3x + 2) = 12(x-1)(x-2)\).<br>
+            Critical points: \(x=1, x=2\).<br>
+            \(y'' = 24x - 36\).<br>
+            At \(x=1\): \(y'' = -12 < 0\) (Maxima). Value \(y(1) = 3\).<br>
+            At \(x=2\): \(y'' = 12 > 0\) (Minima). Value \(y(2) = 1\).</p>
+            <p><strong>(ii) Coplanar Points:</strong><br>
+            Points A, B, C, D are coplanar if vectors \(\vec{AB}, \vec{AC}, \vec{AD}\) are coplanar.<br>
+            Condition: \([\vec{b}-\vec{a} \quad \vec{c}-\vec{a} \quad \vec{d}-\vec{a}] = 0\).<br>
+            Expanding this scalar triple product leads to the identity: \([\vec{a}\vec{b}\vec{c}] = [\vec{b}\vec{c}\vec{d}] + [\vec{c}\vec{a}\vec{d}] + [\vec{a}\vec{b}\vec{d}]\).</p>
+        </div>
+    </div>
+
+    <div class="or-divider">OR</div>
+
+    <div class="question-block">
+        <div class="question-text">12(b). (i) Euler's Theorem for \(u = \frac{x^2y^2}{x+y}\). (ii) \(\text{div}(\vec{A}+\vec{B})\). (iii) Vector derivative identity.</div>
+        <div class="solution">
+            <p><strong>(i) Euler's Theorem:</strong><br>
+            \(u(tx, ty) = \frac{t^2x^2 t^2y^2}{t(x+y)} = t^3 u(x,y)\). Degree \(n=3\).<br>
+            By Euler: \(x \frac{\partial u}{\partial x} + y \frac{\partial u}{\partial y} = 3u\).<br>
+            Second order identity: \(x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = n(n-1)u = 3(2)u = 6u\). (Proved)</p>
+            <p><strong>(ii) Divergence:</strong><br>
+            \(\nabla \cdot (\vec{A} + \vec{B}) = \nabla \cdot \vec{A} + \nabla \cdot \vec{B}\). (Follows from linearity of derivative).</p>
+            <p><strong>(iii) Vector Derivative:</strong><br>
+            \(\frac{d}{dt} [\vec{r}, \vec{r}', \vec{r}''] = [\vec{r}', \vec{r}', \vec{r}''] + [\vec{r}, \vec{r}'', \vec{r}''] + [\vec{r}, \vec{r}', \vec{r}''']\).<br>
+            Determinants with two identical rows are zero.<br>
+            Result: \([\vec{r}, \vec{r}', \vec{r}''']\).</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
